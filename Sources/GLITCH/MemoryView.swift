@@ -86,6 +86,7 @@ struct MemoryView: View {
                 validateSequence()
             }
             .disabled(running || identified || selected.count != 4)
+            
         }
         .padding(25)
         .foregroundColor(.green)
