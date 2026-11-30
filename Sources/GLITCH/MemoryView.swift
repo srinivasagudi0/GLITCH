@@ -8,11 +8,11 @@ struct MemoryView: View {
     @State private var message = "Restore the correct sequence."
 
     let correctOrder = [
-        "boot", "Reactor", "Identity", "Transmission"
+        "Boot", "Reactor", "Identity", "Transmission"
     ]
 
     @State private var fragments = [
-        "TRANSFORM", "BOOT", "IDENTITY", "REACTOR" 
+        "Transmission", "Boot", "Identity", "Reactor" 
     ]
 
     let logs = [
