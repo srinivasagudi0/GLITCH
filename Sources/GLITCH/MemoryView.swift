@@ -26,7 +26,7 @@ struct MemoryView: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 15) {
+        VStack(alignment: .leading, spacing: 5) {
             Text("Memory Reconstruction")
                 .font(.title2)
             
@@ -74,8 +74,6 @@ struct MemoryView: View {
                 Text("> " + logs[i])
             }
 
-            Spacer()
-
             ProgressView(
                 value: Double(index),
                 total: Double(logs.count)
@@ -88,7 +86,7 @@ struct MemoryView: View {
             .disabled(running || identified || selected.count != 4)
             
         }
-        .padding(25)
+        .padding(10)
         .foregroundColor(.green)
         .font(.system(.body, design: .monospaced))
         .task {
