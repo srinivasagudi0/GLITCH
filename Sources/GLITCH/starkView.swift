@@ -23,7 +23,7 @@ struct StarkView: View {
     var body: some View {
         VStack {
             if started && !reachedExit {
-                DroneView(reachedExit: $reachedExit)
+                
                 #if DEBUG
                 Button("Bypass Drone") {
                     showDebug = true
@@ -41,6 +41,7 @@ struct StarkView: View {
                     }
                 }
                 #endif
+                DroneView(reachedExit: $reachedExit)
             } else {
             Text("Stark Industries")
                 .font(.system(size: 30, weight: .light))
