@@ -50,7 +50,7 @@ struct StarkView: View {
                 Text("TONY STARK LOCATED")
             } else {
                Button("Deploy Drone") {
-                    scan()
+                    started = true
                 }
                 .disabled(scanning)
                }
