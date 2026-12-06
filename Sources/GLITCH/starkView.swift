@@ -4,6 +4,9 @@ struct StarkView: View {
     @Binding var completed: Bool
     @State private var scanning = false
     @State private var progress = 0
+    @State private var started = false
+    @State private var reachedExit = false
+
 
     let logs = [
         "JARVIS: Welcome to Stark Industries.",
@@ -17,6 +20,9 @@ struct StarkView: View {
 
     var body: some View {
         VStack {
+            if started && !reachedExit {
+                DroneView(reachedExit: $reachedExit)
+            } else {
             Text("Stark Industries")
                 .font(.system(size: 30, weight: .light))
                 .tracking(5)
@@ -43,11 +49,12 @@ struct StarkView: View {
                 
                 Text("TONY STARK LOCATED")
             } else {
-                Button(scanning ? "Scanning..." : "Locate Tony Stark") {
-                   scan()
-                }.disabled(scanning)
+               Button("Deploy Drone") {
+                    scan()
+                }
+                .disabled(scanning)
+               }
             }
-            
         }
         .padding(25)
         .foregroundColor(.green)
