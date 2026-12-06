@@ -62,5 +62,35 @@ struct TerminalFileSystem {
 
         securityCode = String(Int.random(in: 100000...999999))
         unlocked = false
+
+        directories[targetPath]?.files["transmission.enc"] = "ENCRYPTED DATA: - ACCESS DENIED"
+        directories[targetPath]?.files["readme.txt"] = "Authorization required. Recover all three security fragments."
+
+        let fragments = Array(secutiryCode)
+        let locations = Array(directories.keys.filter {
+            $0 != "/" && $0 != targetPath
+        }.shuffled().prefix(3)
+        )
+
+        for i in 0..<3 {
+            let fragment = String(
+                fragments[(i * 2)..<(i * 2 + 2)]
+            )
+
+            directories[locations[i]]?.files[
+                "fragment_\(i + 1).key"
+            ] = fragment
+        }
+
+        for path in directories.keys.shuffled().prefix(100) {
+            directories[path]?.files["system.log"] = [
+                "Satellite connection terminated.",
+                "Invalid reactor signature detected.",
+                "Transmission breached.",
+                "Access denied",
+                "No matching signal detected."
+            ].randomElement()!
+        }
+        
     }
 }
