@@ -11,6 +11,11 @@ struct TerminalFileSystem {
     var directories: [String: VirtualDirectory] = [:]
     var currentPath = "/"
     var targetPath = "/"
+    var unlocked = false
+
+    init() {
+        generate()
+    }
 
     mutating func generate() {
         directories.removeAll()
@@ -37,7 +42,25 @@ struct TerminalFileSystem {
                 parent: parent
             )
             directories[parent]?.children.append(path)
-
         }
+
+                let candidates = directories.keys.filter {
+            $0.split(separator: "/").count >= 4
+        }
+
+        let parent = candidates.randomElement()
+            ?? "/"
+        targetPath = parent == "/"
+            ? "/.Location"
+            : "\(parent)/.Location"
+        directories[targetPath] = VirtualDirectory(
+            name: ".Location",
+            parent: parent
+        )
+
+        directories[parent]?.children.append(".Location")
+
+        securityCode = String(Int.random(in: 100000...999999))
+        unlocked = false
     }
 }
