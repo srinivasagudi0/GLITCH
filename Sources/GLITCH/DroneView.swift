@@ -72,8 +72,16 @@ struct DroneView: View {
         guard p.distance(player) <= 4 else { return .black }
         if enemies.contains(p) { return .red }
         if p == maze.exit { return .yellow }
-        return maze.open.contains(p) ? Color.white.opacity(0.12) 
-            : .green.opacity(0.45)
+        .onKeyPress(characters: CharacterSet(charactersIn: "wasd")) { key in
+    switch key.characters {
+    case "w": move(0, -1)
+    case "s": move(0, 1)
+    case "a": move(-1, 0)
+    case "d": move(1, 0)
+    default: return .ignored
+    }
+    return .handled
+}
     }
 
     func reset(newMaze: Bool)  {
