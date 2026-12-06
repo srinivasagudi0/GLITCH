@@ -109,5 +109,18 @@ struct TerminalFileSystem {
             }
             return "/" + components.joined(separator: "/")
         }
+
+        func listDirectory(showHidden: Bool) -> String {
+            guard let directory = directories[currentPath] else {
+                return "Directory not found."
+            }
+            let items = directory.children.map { $0 + "/" }
+                + Array(directory.files.keys)
+            
+            return items.filter {
+                showHidden || !$0.hasPrefix(".")
+            }.sorted().joined(separator: "\n")
+            
+        }
     }
 }
