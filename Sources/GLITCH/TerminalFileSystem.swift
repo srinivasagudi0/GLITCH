@@ -11,6 +11,7 @@ struct TerminalFileSystem {
     var directories: [String: VirtualDirectory] = [:]
     var currentPath = "/"
     var targetPath = "/"
+    var securityCode = ""
     var unlocked = false
 
     init() {
@@ -41,7 +42,7 @@ struct TerminalFileSystem {
                 name: name,
                 parent: parent
             )
-            directories[parent]?.children.append(path)
+            directories[parent]?.children.append(name)
         }
 
                 let candidates = directories.keys.filter {
@@ -66,7 +67,7 @@ struct TerminalFileSystem {
         directories[targetPath]?.files["transmission.enc"] = "ENCRYPTED DATA: - ACCESS DENIED"
         directories[targetPath]?.files["readme.txt"] = "Authorization required. Recover all three security fragments."
 
-        let fragments = Array(secutiryCode)
+        let fragments = Array(securityCode)
         let locations = Array(directories.keys.filter {
             $0 != "/" && $0 != targetPath
         }.shuffled().prefix(3)
@@ -91,6 +92,22 @@ struct TerminalFileSystem {
                 "No matching signal detected."
             ].randomElement()!
         }
-        
+        func resolvePath(_ input: String) -> String {
+            let fullPath = input.hasPrefix("/")
+                ? input
+                : "\(currentPath)/\(input)"
+            var components = [String] = []
+
+            for part in fullPath.split(seperator: '/') {
+                if part == ".." {
+                    if !components.isEmpty {
+                        components.removeLast()
+                    }
+                } else if part != "." && !part.isEmpty {
+                    components.append(part)
+                }
+            }
+            return "/" + components.joined(separator: "/")
+        }
     }
 }
