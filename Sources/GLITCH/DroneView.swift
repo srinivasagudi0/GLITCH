@@ -5,12 +5,12 @@ struct DroneView: View {
     @Binding var reachedExit: Bool
     @State private var maze = Maze()
     @State private var player = Point(x: 1, y: 1)
-    @State private var enemies = [Point] = []
+    @State private var enemies: [Point] = []
     @State private var lives = 3
     @State private var shield = 0
     @State private var moves = 0
     @FocusState private var focused: Bool
-    let timer = Timer.publish(every: 0.65m on: .main, in: .common).autoconnect()
+    let timer = Timer.publish(every: 0.65, on: .main, in: .common).autoconnect()
 
 
     var body: some View {
@@ -19,14 +19,13 @@ struct DroneView: View {
                 .font(.title2)
             Text("Integrity: \(lives)/3 Moves: \(moves)")
             Text("Find the yellow uplink. Aviod red patrols.")
-                .font(caption)
-            }
+                .font(.caption)
         Canvas { context, size in 
             let w = size.width / CGFloat(maze.width)
             let h = size.height / CGFloat(maze.height)
-            for y in 0..<maze.width {
+            for y in 0..<maze.height {
                 for x in 0..<maze.width {
-                    let p = Point(x: x. y: y)
+                    let p = Point(x: x, y: y)
                     let rect = CGRect(x: CGFloat(x)*w,
                         y: CGFloat(y)*h,
                         width: w-1, height: h-1)
@@ -35,7 +34,7 @@ struct DroneView: View {
             }
         }
         .frame(width: 620, height: 300)
-        Text(lives == 0 > "SIGNAL LOST" : 
+        Text(lives == 0 ? "SIGNAL LOST" : 
             "WASD / arrows | CLick to Focus"
         )
         if lives == 0 {
@@ -52,27 +51,28 @@ struct DroneView: View {
     .onTapGesture{ focused = true }
     .onKeyPress(.upArrow) { move(0,-1); return .handled }
     .onKeyPress(.downArrow) { move(0,1); return .handled }
-    .onKeyPress(.left ) { move(-1, 0); return .handled }
+    .onKeyPress(.leftArrow ) { move(-1, 0); return .handled }
     .onKeyPress(.rightArrow) { move(1,0); return .handled }
-    .onKeyPress(charecters: CharecterSet(charectersIn: "wasd")) {
-        key in 
-        switch key.charecters {
-            case "w": move(0,-1)
-            case "s": move(0,-1)
-            case "d": move(1,0)
-            case "a": move(-1,0)
-            default: return .ignored
-        }
-        return .handled
+    .onKeyPress(characters: CharacterSet(charactersIn: "wasd")) { key in
+    switch key.characters {
+        case "w": move(0, -1)
+        case "s": move(0, 1)
+        case "a": move(-1, 0)
+        case "d": move(1, 0)
+        default: return .ignored
     }
-    .onRecieve(timer) { _ in tick() }
+    return .handled
+    }
+        
+    .onReceive(timer) { _ in tick() }
+    }
 
     func color(_ p: Point) -> Color {
         if p == player { return shield > 0 ? .cyan : .green }
         guard p.distance(player) <= 4 else { return .black }
-        if enemies.contain(p) { return .red }
+        if enemies.contains(p) { return .red }
         if p == maze.exit { return .yellow }
-        return maze.open.contanins(p) ? white.opacity(0.12) 
+        return maze.open.contains(p) ? Color.white.opacity(0.12) 
             : .green.opacity(0.45)
     }
 
@@ -91,7 +91,8 @@ struct DroneView: View {
         guard lives > 0 && !reachedExit else { return }
         let next = player.step(dx, dy)
         guard maze.open.contains(next) else { return }
-        player = next; move +=1
+        player = next
+        moves += 1
         hit()
         if lives > 0 && player == maze.exit {
             reachedExit = true
@@ -101,7 +102,7 @@ struct DroneView: View {
     func tick() {
         guard lives > 0 && !reachedExit else { return }
         if shield > 0 { shield -= 1 }
-        enemies = enemies.map { enemy in 
+        enemies: enemies.map { enemy in 
             let options = maze.neighbors(enemy).filter {
                 $0 != maze.start && $0 != maze.exit
             }

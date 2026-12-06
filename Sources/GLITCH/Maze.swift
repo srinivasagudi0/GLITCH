@@ -1,9 +1,9 @@
-import foundation
+import Foundation
 
-struct Poiny: Hashable {
+struct Point: Hashable {
     let x: Int
     let y: Int
-    func step(_ dx, _ dy, Int) -> Point {
+    func step(_ dx: Int, _ dy: Int) -> Point {
         Point(x: x + dx, y: y + dy)
     }
     func distance(_other: Point) -> Int {
