@@ -6,6 +6,8 @@ struct StarkView: View {
     @State private var progress = 0
     @State private var started = false
     @State private var reachedExit = false
+    @State private var debugPassword = ""
+    @State private var showDebug = false
 
 
     let logs = [
@@ -22,6 +24,23 @@ struct StarkView: View {
         VStack {
             if started && !reachedExit {
                 DroneView(reachedExit: $reachedExit)
+                #if DEBUG
+                Button("Bypass Drone") {
+                    showDebug = true
+                }
+                .alert("Debug Acess", isPresented: $showDebug) {
+                    SecureField("Enter Password", text: $debugPassword)
+                    Button("Submit") {
+                        if debugPassword == "STARK3000" {
+                            reachedExit = true
+                        }
+                        debugPassword = ""
+                    }
+                    Button("Cancel", role: .cancel) {
+                        debugPassword = ""
+                    }
+                }
+                #endif
             } else {
             Text("Stark Industries")
                 .font(.system(size: 30, weight: .light))
