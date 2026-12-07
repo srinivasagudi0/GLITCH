@@ -122,5 +122,36 @@ struct TerminalFileSystem {
             }.sorted().joined(separator: "\n")
             
         }
+        mutating func changeDirectory(_ input: String) -> String {
+            let parts = input.split(seperator: " ")
+                .map(String.init)
+            guard let command = parts.first else {
+                return ""
+            }
+
+            switch command {
+                case "ls":
+                    return listDirectory(
+                        showHidden: parts.contains("-a")
+                    )
+                case "cd":
+                    return changeDirectory(
+                        parts.count > 1 ? parts[1] : "/"
+                    )
+                case "pwd":
+                    return currentPath
+                case "cat":
+                    guard parts.count > 1 else {
+                        return "Usage: cat <filename>"
+                    }                
+                    return readFile(parts[1])
+                case "whoami":
+                    return "stark_recovery_agent"
+                case "help":
+                    return "Available commands: ls, cd, pwd, cat, whoami, help"
+                default:
+                    return "Unknown command: \(command)"
+            }
+        } 
     }
 }
