@@ -46,7 +46,7 @@ struct TerminalFileSystem {
         }
 
                 let candidates = directories.keys.filter {
-            $0.split(separator: "/").count >= 4
+            $0.split(separator: " ").count >= 4
         }
 
         let parent = candidates.randomElement()
@@ -91,6 +91,7 @@ struct TerminalFileSystem {
                 "Access denied",
                 "No matching signal detected."
             ].randomElement()!
+        } 
         }
         func resolvePath(_ input: String) -> String {
             let fullPath = input.hasPrefix("/")
@@ -107,7 +108,7 @@ struct TerminalFileSystem {
                     components.append(part)
                 }
             }
-            return "/" + components.joined(separator: "/")
+            return "/" + components.joined(separator: " ")
         }
 
         func listDirectory(showHidden: Bool) -> String {
@@ -122,7 +123,7 @@ struct TerminalFileSystem {
             }.sorted().joined(separator: "\n")
             
         }
-        mutating func changeDirectory(_ input: String) -> String {
+        mutating func execute(_ input: String) -> String {
             let parts = input.split(seperator: " ")
                 .map(String.init)
             guard let command = parts.first else {
@@ -153,5 +154,14 @@ struct TerminalFileSystem {
                     return "Unknown command: \(command)"
             }
         } 
-    }
+
+        mutating func changeDirectory(_ input: String) -> String {
+            let path = resolvePath(input)
+            guard directories[path] != nil else {
+                return "Directory not found: \(path)"
+            }
+            currentPath = path
+            return ""
+        }
+    
 }
