@@ -75,10 +75,11 @@ struct TerminalFileSystem {
         let fragments = Array(securityCode)
         let locations = Array(directories.keys.filter {
             $0 != "/" && $0 != targetPath
-        }.shuffled().prefix(3)
-        directories["/"]?.files["signal.log"] = "First signal detected at: \(locations[0])"
-        )
+        }.shuffled().prefix(3))
 
+        directories["/"]?.files["signal.log"] =
+            "First signal detected at: \(locations[0])"
+            
         for i in 0..<3 {
             let fragment = String(
                 fragments[(i * 2)..<(i * 2 + 2)]
