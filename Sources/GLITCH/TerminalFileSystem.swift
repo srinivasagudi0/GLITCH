@@ -150,6 +150,14 @@ struct TerminalFileSystem {
                     return "stark_recovery_agent"
                 case "help":
                     return "Available commands: ls, cd, pwd, cat, whoami, help"
+                case "unlock":
+                    guard parts.count > 1 else {
+                        return "Usage: unlock <code>"
+                    }
+                    return unlock(parts[1])
+                case "clear":
+                    return ""
+
                 default:
                     return "Unknown command: \(command)"
             }
