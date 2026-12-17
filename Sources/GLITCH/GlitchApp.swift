@@ -14,5 +14,6 @@ struct GLitchApp: App {
             DesktopView()
         }
         .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 900, height: 700)
     }
 }

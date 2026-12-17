@@ -42,7 +42,11 @@ struct DroneView: View {
                     }
                 }
             }
-            .frame(width: 620, height: 300)
+            .aspectRatio(
+                CGFloat(maze.width) / CGFloat(maze.height),
+                contentMode: .fit
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             Text(lives == 0 ? "SIGNAL LOST" :
                 "WASD / Arrows | Click to Focus"

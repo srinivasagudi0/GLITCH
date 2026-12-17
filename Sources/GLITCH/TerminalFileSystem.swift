@@ -67,7 +67,7 @@ struct TerminalFileSystem {
         directories[targetPath]?.files["transmission.enc"] = "ENCRYPTED DATA: - ACCESS DENIED"
         directories[targetPath]?.files["readme.txt"] = "Authorization required. Recover all three security fragments."
         directories["/"]?.files["mission.txt"] = "Recover three security fragments. Follow the transmission trail."
-        directories["/"]?.files["signal.log"] = "First signal detected at: \(locations[0])"
+        
 
         
 
@@ -76,6 +76,7 @@ struct TerminalFileSystem {
         let locations = Array(directories.keys.filter {
             $0 != "/" && $0 != targetPath
         }.shuffled().prefix(3)
+        directories["/"]?.files["signal.log"] = "First signal detected at: \(locations[0])"
         )
 
         for i in 0..<3 {

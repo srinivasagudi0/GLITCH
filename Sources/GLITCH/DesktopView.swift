@@ -61,7 +61,7 @@ struct DesktopView: View {
             )
             .padding(25)
         }
-        .frame(minWidth: 900, minHeight: 600)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         if let app = activeApp {
             VStack {
                 HStack {
@@ -86,7 +86,7 @@ struct DesktopView: View {
 
                 Spacer()
             }
-            .frame(minWidth: 500, minHeight: 350)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.black)
             .border(Color.green)
         }
