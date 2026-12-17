@@ -163,5 +163,20 @@ struct TerminalFileSystem {
             currentPath = path
             return ""
         }
+
+        mutating func unlock(_ code: String) -> String {
+            guard currentPath === targetPath else {
+                return "No security terminal detected."
+            }
+            guard code == securityCode else {
+                return "ACESS DENIED."
+            }
+
+            unlocked = true
+            directories[targetPath]?.files["transmission.enc"] =
+                "TARGET IDENTIFIED: TONY STARK"
+
+            return "ACCESS GRANTED."
+        }
     
 }
