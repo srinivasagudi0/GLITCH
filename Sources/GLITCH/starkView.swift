@@ -24,24 +24,17 @@ struct StarkView: View {
         VStack {
             if started && !reachedExit {
                 
-                #if DEBUG
-                Button("Bypass Drone") {
-                    showDebug = true
+                if completed {
+                    Text("MISSION COMPLETE")
+                        .font(.largeTitle)
+                    Text("TONY STARK LOCATED")
+                        .font(.title)
+                        .foregroundColor(.green)
+                } else if reachedExit {
+                    TerminalView(completed: $completed)
+                } else if started && !reachedExit {
+                    TerminalView(completed: $completed)
                 }
-                .alert("Debug Acess", isPresented: $showDebug) {
-                    SecureField("Enter Password", text: $debugPassword)
-                    Button("Submit") {
-                        if debugPassword == "STARK3000" {
-                            reachedExit = true
-                        }
-                        debugPassword = ""
-                    }
-                    Button("Cancel", role: .cancel) {
-                        debugPassword = ""
-                    }
-                }
-                #endif
-                DroneView(reachedExit: $reachedExit)
             } else {
             Text("Stark Industries")
                 .font(.system(size: 30, weight: .light))

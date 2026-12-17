@@ -33,7 +33,9 @@ struct TerminalView: View {
             output += "\n\(fs.currentPath) $ \(input)\n"
             output += fs.execute(input) + "\n"
         }
-
+        if fs.unlocked && fs.currentPath == fs.targetPath && input == "cat transmission.enc" {
+            completed = true
+        }
         input = ""
     }
 }

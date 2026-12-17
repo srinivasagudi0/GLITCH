@@ -10,6 +10,7 @@ struct VirtualDirectory {
 struct TerminalFileSystem {
     var directories: [String: VirtualDirectory] = [:]
     var currentPath = "/"
+    @binding var completed: Bool
     var targetPath = "/"
     var securityCode = ""
     var unlocked = false
@@ -99,7 +100,7 @@ struct TerminalFileSystem {
                 : "\(currentPath)/\(input)"
             var components = [String] = []
 
-            for part in fullPath.split(seperator: "/") {
+            fullPath.split(separator: "/") {
                 if part == ".." {
                     if !components.isEmpty {
                         components.removeLast()
