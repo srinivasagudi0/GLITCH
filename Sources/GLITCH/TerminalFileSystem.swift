@@ -46,7 +46,7 @@ struct TerminalFileSystem {
         }
 
                 let candidates = directories.keys.filter {
-            $0.split(separator: " ").count >= 4
+            $0.split(separator: "/").count >= 4
         }
 
         let parent = candidates.randomElement()
@@ -99,7 +99,7 @@ struct TerminalFileSystem {
                 : "\(currentPath)/\(input)"
             var components = [String] = []
 
-            for part in fullPath.split(seperator: '/') {
+            for part in fullPath.split(seperator: "/") {
                 if part == ".." {
                     if !components.isEmpty {
                         components.removeLast()
@@ -108,7 +108,7 @@ struct TerminalFileSystem {
                     components.append(part)
                 }
             }
-            return "/" + components.joined(separator: " ")
+            return "/" + components.joined(separator: "/")
         }
 
         func listDirectory(showHidden: Bool) -> String {
@@ -124,7 +124,7 @@ struct TerminalFileSystem {
             
         }
         mutating func execute(_ input: String) -> String {
-            let parts = input.split(seperator: " ")
+            let parts = input.split(separator: " ")
                 .map(String.init)
             guard let command = parts.first else {
                 return ""
@@ -173,7 +173,7 @@ struct TerminalFileSystem {
         }
 
         mutating func unlock(_ code: String) -> String {
-            guard currentPath === targetPath else {
+            guard currentPath == targetPath else {
                 return "No security terminal detected."
             }
             guard code == securityCode else {
@@ -187,4 +187,11 @@ struct TerminalFileSystem {
             return "ACCESS GRANTED."
         }
     
+        func readFile(_ name: String) -> String {
+            guard let content = directories[currentPath]?.files[name] else {
+                return "File not found."
+            }
+            return content
+        }
+
 }
