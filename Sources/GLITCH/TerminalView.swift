@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TerminalView: View {
+    @Binding var completed: Bool
     @State private var fs = TerminalFileSystem()
     @State private var input = ""
     @State private var output = "STARK RECOVERY SYSTEM\n"

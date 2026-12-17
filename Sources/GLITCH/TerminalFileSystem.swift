@@ -10,7 +10,6 @@ struct VirtualDirectory {
 struct TerminalFileSystem {
     var directories: [String: VirtualDirectory] = [:]
     var currentPath = "/"
-    @binding var completed: Bool
     var targetPath = "/"
     var securityCode = ""
     var unlocked = false
@@ -67,6 +66,11 @@ struct TerminalFileSystem {
 
         directories[targetPath]?.files["transmission.enc"] = "ENCRYPTED DATA: - ACCESS DENIED"
         directories[targetPath]?.files["readme.txt"] = "Authorization required. Recover all three security fragments."
+        directories["/"]?.files["mission.txt"] = "Recover three security fragments. Follow the transmission trail."
+        directories["/"]?.files["signal.log"] = "First signal detected at: \(locations[0])"
+
+        
+
 
         let fragments = Array(securityCode)
         let locations = Array(directories.keys.filter {
@@ -93,20 +97,27 @@ struct TerminalFileSystem {
                 "No matching signal detected."
             ].randomElement()!
         } 
+        for i in 0..<3 {
+            let nextPath = i < 2
+                ? locations[i + 1]
+                : targetPath
+            directories[locations[i]]?.files["trace.log"] =
+                "Next transmission detected at: \(nextPath)"
+        }
         }
         func resolvePath(_ input: String) -> String {
             let fullPath = input.hasPrefix("/")
                 ? input
                 : "\(currentPath)/\(input)"
-            var components = [String] = []
+            var components: [String] = []
 
-            fullPath.split(separator: "/") {
+        for part in fullPath.split(separator: "/") {
                 if part == ".." {
                     if !components.isEmpty {
                         components.removeLast()
                     }
                 } else if part != "." && !part.isEmpty {
-                    components.append(part)
+                    components.append(String(part))
                 }
             }
             return "/" + components.joined(separator: "/")
@@ -150,7 +161,7 @@ struct TerminalFileSystem {
                 case "whoami":
                     return "stark_recovery_agent"
                 case "help":
-                    return "Available commands: ls, cd, pwd, cat, whoami, help"
+                    return "Available commands: ls, ls -a, cd, pwd, cat, whoami, help, unlock, clear"
                 case "unlock":
                     guard parts.count > 1 else {
                         return "Usage: unlock <code>"
